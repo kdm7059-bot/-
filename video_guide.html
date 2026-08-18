@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+<title>진료 안내 영상</title>
+<style>
+  @font-face {
+    font-family: 'Pretendard';
+    src: local('Apple SD Gothic Neo'), local('Malgun Gothic');
+  }
+
+  :root {
+    --ink: #1B3A34;
+    --ink-soft: #3E5B54;
+    --paper: #FBF7EF;
+    --card: #FFFFFF;
+    --line: #DCD3C0;
+    --gold: #B8842A;
+    --gold-deep: #8C6420;
+    --teal: #0B4F4A;
+    --teal-deep: #073732;
+    --danger: #A33A2D;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .eyebrow {
+    text-align: center;
+    font-size: 17px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 30px;
+    line-height: 1.4;
+    margin: 0 0 28px;
+    font-weight: 700;
+    color: var(--teal-deep);
+  }
+
+  .thumb-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+
+  .thumb {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 16 / 9;
+  }
+
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .play-badge {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .play-badge svg {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+
+  .video-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 14px 4px 2px;
+    color: var(--ink);
+  }
+
+  .video-sub {
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0 4px;
+  }
+
+  /* Big physical-style buttons */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    border: none;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+    transition: transform 0.05s ease, box-shadow 0.05s ease;
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.18);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 var(--teal-deep);
+  }
+  .btn-primary:active { box-shadow: 0 1px 0 var(--teal-deep); }
+
+  .btn-secondary {
+    background: var(--gold);
+    color: #FFFFFF;
+    box-shadow: 0 4px 0 var(--gold-deep);
+  }
+  .btn-secondary:active { box-shadow: 0 1px 0 var(--gold-deep); }
+
+  .btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+
+  .help-text {
+    text-align: center;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 4px 0 26px;
+    line-height: 1.6;
+  }
+
+  .copy-box {
+    display: none;
+    background: var(--card);
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin: -4px 0 26px;
+    text-align: center;
+  }
+
+  .copy-box.show { display: block; }
+
+  .copy-box p {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .copy-link {
+    display: block;
+    word-break: break-all;
+    font-size: 15px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    color: var(--teal-deep);
+  }
+
+  .copy-now-btn {
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .divider {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 30px 0 18px;
+    position: relative;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    line-height: 1.7;
+  }
+
+  .switch-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 17px;
+    color: var(--teal-deep);
+    text-decoration: underline;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">외래진료 안내 영상</div>
+  <h1 id="pageTitle">진료 전 꼭 확인해주세요</h1>
+
+  <div class="thumb-card">
+    <a class="thumb" id="thumbLink" href="#" target="_blank" rel="noopener">
+      <img id="thumbImg" src="" alt="영상 미리보기">
+      <span class="play-badge">
+        <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="rgba(0,0,0,0.55)"/><polygon points="26,20 46,32 26,44" fill="#fff"/></svg>
+      </span>
+    </a>
+    <div class="video-title" id="videoTitle">안내 영상</div>
+    <div class="video-sub" id="videoSub">화면을 눌러 재생하세요</div>
+  </div>
+
+  <a class="btn btn-primary" id="watchBtn" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polygon points="8,5 19,12 8,19" fill="white" stroke="none"/></svg>
+    지금 바로 보기
+  </a>
+
+  <button class="btn btn-secondary" id="saveBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    저장해서 나중에 보기
+  </button>
+
+  <p class="help-text">
+    저장하면 카카오톡이나 문자로 나에게 보내서<br>
+    집에서도 다시 볼 수 있어요.
+  </p>
+
+  <div class="copy-box" id="copyBox">
+    <p>아래 주소를 복사해서<br>카카오톡 또는 문자에 붙여넣어 주세요.</p>
+    <span class="copy-link" id="copyLinkText"></span>
+    <button class="copy-now-btn" id="copyNowBtn">주소 복사하기</button>
+  </div>
+
+  <a class="switch-link" id="switchLink" href="#">다른 안내 영상 보러 가기</a>
+
+  <footer>
+    도움이 필요하시면<br>진료실 직원에게 말씀해 주세요.
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var VIDEOS = {
+    "1": {
+      id: "CAbMayr8eNo",
+      start: 42,
+      title: "안내 영상 1",
+      sub: "외래진료 전 안내"
+    },
+    "2": {
+      id: "5fI81-PSDpc",
+      start: 88,
+      title: "안내 영상 2",
+      sub: "외래진료 전 안내"
+    }
+  };
+
+  function getParam(name) {
+    var params = new URLSearchParams(window.location.search);
+    return params.get(name);
+  }
+
+  var current = getParam("v") === "2" ? "2" : "1";
+  var video = VIDEOS[current];
+  var youtubeUrl = "https://www.youtube.com/watch?v=" + video.id + "&t=" + video.start + "s";
+  var thumbUrl = "https://img.youtube.com/vi/" + video.id + "/hqdefault.jpg";
+
+  document.getElementById("thumbImg").src = thumbUrl;
+  document.getElementById("thumbLink").href = youtubeUrl;
+  document.getElementById("watchBtn").href = youtubeUrl;
+  document.getElementById("videoTitle").textContent = video.title;
+  document.getElementById("videoSub").textContent = video.sub;
+  document.getElementById("copyLinkText").textContent = youtubeUrl;
+
+  var otherKey = current === "1" ? "2" : "1";
+  var switchLink = document.getElementById("switchLink");
+  switchLink.href = "?v=" + otherKey;
+  switchLink.textContent = otherKey === "2" ? "다른 안내 영상(2) 보러 가기" : "다른 안내 영상(1) 보러 가기";
+
+  function showToast(msg) {
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({
+        title: video.title,
+        text: "외래진료 안내 영상입니다.",
+        url: youtubeUrl
+      }).catch(function () {});
+    } else {
+      var box = document.getElementById("copyBox");
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+
+  document.getElementById("copyNowBtn").addEventListener("click", function () {
+    navigator.clipboard.writeText(youtubeUrl).then(function () {
+      showToast("주소가 복사되었어요");
+    }).catch(function () {
+      showToast("길게 눌러서 직접 복사해 주세요");
+    });
+  });
+</script>
+</body>
+</html>
