@@ -1,0 +1,4 @@
+{"harness": "2.0", "platform": "android", "name": "내 포트폴리오", "prompt": "홈화면 위젯도 만들어줘. 핸드폰은 안드로이드야 (내 포트폴리오 앱의 총 평가 금액, 자산군 비중과 목표 대비 부족분, 매수 트리거)",
+ "look": {"level": 2, "style": "Gap tags", "move": "tag", "idea": "총자산과 어느 자산군을 채워야 하는지", "hero": "총 평가 금액, 굵게 28–34", "archetype": "color-coded list", "palette": "aqua", "type": "default, label 15, hero 28–34 bold, rows 13 over 13 with a percent tag"},
+ "hosts": [], "connector": null, "feed": true,
+ "updates": [{"kind": "routine", "origin": "inferred", "words": "every morning after the US market closes", "cron": "CRON_TZ=Asia/Seoul 48 6 * * *", "reads": []}]}

@@ -1,0 +1,7 @@
+{"level": 2, "use": "personal", "core": "total value in won, change since start, allocation share of core, leading stocks, wild card, commodities vs targets, buy trigger state", "asked": "none", "theme": null, "manner": null, "build": "digest",
+"ideas": [
+ {"name": "Allocation bars", "body": "split: total as hero, one bar per asset class with target tick", "move": "bars", "holds": "bar length is current share, tick is target, word says short or over", "own": false, "ground": "#FFFFFF #F1F3F6 #0A5CFF #E6261F, dark #0E1116 #1B2029", "rows": "class name, share percent, gap in won", "fit": 5, "calm": false},
+ {"name": "Stacked band", "body": "count: total hero over one stacked band of class shares", "move": "split", "holds": "band segments are class shares in class colors", "own": false, "ground": "#FFFFFF #F1F3F6 #0A5CFF, dark #0E1116 #1B2029", "rows": "class name and percent", "fit": 4, "calm": false},
+ {"name": "Gap tags", "body": "list: price-tag shaped chips for what to buy next", "move": "tag", "holds": "each tag shows class and won needed", "own": false, "ground": "#FFFFFF #F1F3F6 #E6261F, dark #0E1116 #1B2029", "rows": "tag per class", "fit": 3, "calm": false},
+ {"name": "Plain figures", "body": "type and one box: total and class percents", "move": "digits", "holds": "digits show values", "own": false, "ground": "#FFFFFF #F1F3F6 #0A5CFF, dark #0E1116 #1B2029", "rows": "label left, percent right", "fit": 3, "calm": true}
+]}
